@@ -48,12 +48,23 @@ class Command(BaseCommand):
                 ORDER BY grp, uniqname
         """
 
+        base_cc = email.parse_addresses(email.cc)
+        base_subject = email.subject
+
         for record in get_query_result(sql):
-            uniqname = record['uniqname'].lower()
-            supervisor = record['supervisor'].lower()
-            print(uniqname)
-            email.subject = f'{subject} - {uniqname}'
-            email.to = uniqname + '@umich.edu'
-            email.cc = supervisor + '@umich.edu'
-            email.bcc = email.team_shared_email
-            email.send()
+            uniqname = record["uniqname"].lower()
+            supervisor = record.get("supervisor")
+
+            cc = list(base_cc)
+
+            if supervisor:
+                cc.insert(0, f"{supervisor.lower()}@umich.edu")
+
+            cc = list(dict.fromkeys(cc))
+
+            email.send(
+                to=f"{uniqname}@umich.edu",
+                cc=cc,
+                bcc=email.team_shared_email,
+                subject=f"{base_subject} - {uniqname}",
+            )
