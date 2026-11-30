@@ -463,7 +463,7 @@ class NetworkForm(forms.Form):
 class ImageForm(forms.Form):
     name = forms.CharField(required=False)
     initial_image = forms.ChoiceField(required=False, choices=(('Blank','Blank Image'),('Standard','MiDesktop Standard Image')))
-    operating_system = forms.ChoiceField(required=False,choices=(('Windows10 64bit','Windows10 64bit'),('Windows11 64bit','Windows11 64bit')))
+    operating_system = forms.ChoiceField(required=False,choices=(('Windows11 64bit','Windows11 64bit'),('Linux','Linux')))
 
     template_name = 'services/image.html'
 
@@ -497,7 +497,7 @@ class MiDesktopNewForm(MiDesktopForm):
 
     image_name = forms.CharField(required=False)
     initial_image = forms.ChoiceField(required=False, choices=(('Blank','Blank Image'),('Standard','MiDesktop Standard Image')))
-    operating_system = forms.ChoiceField(required=False,choices=(('Windows10 64bit','Windows10 64bit'),('Windows11 64bit','Windows11 64bit')))
+    operating_system = forms.ChoiceField(required=False,choices=(('Windows11 64bit','Windows11 64bit'),('Linux','Linux')))
 
     cpu = forms.ChoiceField(required=False,choices=CPU_CHOICES, label="CPU")
     cpu_cost = forms.DecimalField(required=False,initial=CPU_INITIAL, label="CPU Cost", widget=forms.TextInput(attrs={'readonly':'true'}))
@@ -775,7 +775,7 @@ class DiskForm(forms.ModelForm):
 class MiDesktopNewImageForm(MiDesktopForm):
     name = forms.CharField()
     initial_image = forms.ChoiceField(choices=(('Blank','Blank Image'),('Standard','MiDesktop Standard Image')))
-    operating_system = forms.ChoiceField(choices=(('Windows10 64bit','Windows10 64bit'),('Windows 11 64bit','Windows 11 64bit')))
+    operating_system = forms.ChoiceField(choices=(('Windows 11 64bit','Windows 11 64bit'),('Linux','Linux')))
 
     calculator_form = CalculatorForm(prefix="calculator")
     network_type = forms.ChoiceField(label='Will you be using a shared network or a dedicated network?', choices = (("private","Shared Network (Private)"),("web-access","Shared Network (Web-Access)"),("dedicated","Dedicated Network")))
@@ -891,12 +891,6 @@ class MiDesktopChangeImageForm(forms.ModelForm):
         kwargs.pop('user', None)
 
         super(MiDesktopChangeImageForm, self).__init__(*args, **kwargs)
-        for field in self.fields:
-            if hasattr(self.fields[field], 'widget'):
-                if not self.fields[field].widget.attrs.get('class',None):
-                    self.fields[field].widget.attrs.update({'class': 'form-control'})
-            else:
-                print('no widget for', field)
     class Meta:
         model = Image
         exclude=['admin_group','owner','status']
