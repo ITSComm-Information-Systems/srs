@@ -1,6 +1,58 @@
 {% extends 'base.html' %}
+{% block styles %}
+{{ block.super }}
+<style>
+    .limited-access-home #bulletins .alert-primary {
+        padding: 8px 14px;
+        border: 0;
+        border-left: 14px solid var(--dark-blue);
+        border-radius: 0;
+        background: #f4f3f2;
+        color: var(--dark-blue);
+    }
+</style>
+{% endblock styles %}
 {% block content %}
 
+{% if user.is_authenticated and not perms.oscauth.can_order and not perms.oscauth.can_report %}
+<h1>Welcome to the Service Request System (SRS)</h1>
+<div class="row limited-access-home">
+    <div class="col-lg-6">
+        <h2 class="lead"><strong>About the SRS</strong></h2>
+        <p>The Service Request System is your one-stop-shop for ordering and managing ITS telecommunications and
+            infrastructure products and services like phone lines, phone features, videoconferencing, and more.</p>
+
+        <section class="limited-access-services rounded-2 overflow-hidden mb-4" style="border: 1px solid #8da7c3;" aria-labelledby="available-services-heading">
+            <h2 id="available-services-heading" class="h5 p-3 mt-0 mb-0" style="display: block; width: 100%; box-sizing: border-box; margin-top: 0; background-color: #fff2cc; border-bottom: 1px solid #8da7c3; color: #40658f;">
+                <strong>Services Available to You</strong>
+            </h2>
+            <div class="p-3">
+                <p>Based on your current access levels, you only have access to order:</p>
+                <ul class="row mb-0">
+                    <li class="col-md-6">MiStorage</li>
+                    <li class="col-md-6">Data Den</li>
+                    <li class="col-md-6">MiBackup</li>
+                    <li class="col-md-6">MiServer</li>
+                    <li class="col-md-6">Turbor Storage</li>
+                    <li class="col-md-6">MiDatabase</li>
+                    <li class="col-md-6">Locker</li>
+                    <li class="col-md-6">Help pages</li>
+                </ul>
+            </div>
+        </section>
+
+        <h2 class="lead"><strong>Need Access to Telephony Ordering or Reports?</strong></h2>
+        <p>Contact your <strong>Department Manager</strong> to gain additional permissions to order telephones, data,
+            and video lines, and/or view financial reports. Access is managed by your department, not ITS.</p>
+        <p class="mb-2"><a target="_blank" href="https://documentation.its.umich.edu/node/2907">Requesting Telephony and Reporting Access &gt;</a></p>
+        <p><a href="/auth/deptpriv/">Look up your Department Manager &gt;</a></p>
+    </div>
+    <div class="col-lg-2" aria-hidden="true"></div>
+    {% autoescape off %}
+    {{notices.bodytext}}
+    {% endautoescape %}
+</div>
+{% else %}
 <h1>Welcome to the Service Request System</h1>
 <div class="row">
     <div class="col-lg-8">
@@ -42,5 +94,6 @@
     {{notices.bodytext}}
     {% endautoescape %}
 </div>
+{% endif %}
 
 {% endblock %}
