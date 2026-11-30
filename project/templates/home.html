@@ -1,17 +1,4 @@
 {% extends 'base.html' %}
-{% block styles %}
-{{ block.super }}
-<style>
-    .limited-access-home #bulletins .alert-primary {
-        padding: 8px 14px;
-        border: 0;
-        border-left: 14px solid var(--dark-blue);
-        border-radius: 0;
-        background: #f4f3f2;
-        color: var(--dark-blue);
-    }
-</style>
-{% endblock styles %}
 {% block content %}
 
 {% if user.is_authenticated and not perms.oscauth.can_order and not perms.oscauth.can_report %}

@@ -31,6 +31,7 @@ from datetime import datetime, date, timedelta
 from django.contrib.auth.decorators import login_not_required, permission_required, login_required
 from django.db.models import F
 from pages.models import Page
+from pages.utils import style_bulletins
 from project.integrations import MCommunity
 
 import json
@@ -50,6 +51,7 @@ logger = logging.getLogger(__name__)
 def homepage(request):
 
 	notices = Page.objects.get(permalink='/notices')
+	notices.bodytext = style_bulletins(notices.bodytext)
 
 	template = loader.get_template('home.html')
 
