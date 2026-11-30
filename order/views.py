@@ -12,6 +12,7 @@ from project.pinnmodels import UmOscPreorderApiV, UmOscDeptProfileV, UmOscServic
 from project.models import Email, MenuItem
 from oscauth.models import AuthUserDept, LDAPGroupMember
 from pages.models import Page
+from pages.utils import style_bulletins
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from pages.models import Page
 from django.http import JsonResponse
@@ -812,6 +813,7 @@ class Services(UserPassesTestMixin, View):
 
         template = loader.get_template('order/service.html')
         notices = Page.objects.get(permalink=f'/notices/{group_id}')
+        notices.bodytext = style_bulletins(notices.bodytext)
 
         if group_id == 1:   #TODO use slugs
             menu = MenuItem.objects.get_menu_tree('TELEPHONY')
