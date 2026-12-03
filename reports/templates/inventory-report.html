@@ -17,6 +17,31 @@
 	.link:hover {
 		text-decoration: underline;
 	}
+
+    /* Keep report tables below floated controls. */
+    .table-responsive {
+        clear: both;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Allow the table to size its columns naturally. */
+    .invLocTable {
+        width: 100%;
+        table-layout: auto;
+    }
+
+    /* Keep numeric values on one line. */
+    .invLocTable th:nth-child(10),
+    .invLocTable td:nth-child(10),
+    .invLocTable th:nth-child(11),
+    .invLocTable td:nth-child(11),
+    .invLocTable th:nth-child(12),
+    .invLocTable td:nth-child(12) {
+        white-space: nowrap;
+    }
+
 </style>
 {% endblock styles %}
 {% block content %}
