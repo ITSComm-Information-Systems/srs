@@ -464,7 +464,7 @@ class NetworkForm(forms.Form):
 class ImageForm(forms.Form):
     name = forms.CharField(required=False)
     initial_image = forms.ChoiceField(required=False, choices=(('Blank','Blank Image'),('Standard','MiDesktop Standard Image')))
-    operating_system = forms.ChoiceField(required=False,choices=(('Windows10 64bit','Windows10 64bit'),('Windows11 64bit','Windows11 64bit')))
+    operating_system = forms.ChoiceField(required=False,choices=(('Linux','Linux'),('Windows11 64bit','Windows11 64bit')))
 
     template_name = 'services/image.html'
 
@@ -498,7 +498,7 @@ class MiDesktopNewForm(MiDesktopForm):
 
     image_name = forms.CharField(required=False)
     initial_image = forms.ChoiceField(required=False, choices=(('Blank','Blank Image'),('Standard','MiDesktop Standard Image')))
-    operating_system = forms.ChoiceField(required=False,choices=(('Windows10 64bit','Windows10 64bit'),('Windows11 64bit','Windows11 64bit')))
+    operating_system = forms.ChoiceField(required=False,choices=(('Linux','Linux'),('Windows11 64bit','Windows11 64bit')))
 
     cpu = forms.ChoiceField(required=False,choices=CPU_CHOICES, label="CPU")
     cpu_cost = forms.DecimalField(required=False,initial=CPU_INITIAL, label="CPU Cost", widget=forms.TextInput(attrs={'readonly':'true'}))
@@ -776,7 +776,7 @@ class DiskForm(forms.ModelForm):
 class MiDesktopNewImageForm(MiDesktopForm):
     name = forms.CharField()
     initial_image = forms.ChoiceField(choices=(('Blank','Blank Image'),('Standard','MiDesktop Standard Image')))
-    operating_system = forms.ChoiceField(choices=(('Windows10 64bit','Windows10 64bit'),('Windows 11 64bit','Windows 11 64bit')))
+    operating_system = forms.ChoiceField(choices=(('Linux','Linux'),('Windows 11 64bit','Windows 11 64bit')))
 
     calculator_form = CalculatorForm(prefix="calculator")
     network_type = forms.ChoiceField(label='Will you be using a shared network or a dedicated network?', choices = (("private","Shared Network (Private)"),("web-access","Shared Network (Web-Access)"),("dedicated","Dedicated Network")))
