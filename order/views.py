@@ -5,6 +5,7 @@ from django.shortcuts import render, get_object_or_404
 from django.views.generic import View
 from types import SimpleNamespace
 from order.forms import *
+from order.cluster_views import can_access_mssql_clusters
 from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.models import User
 from django.views.decorators.csrf import csrf_protect
@@ -824,10 +825,7 @@ class Services(UserPassesTestMixin, View):
                 if item.label.strip().casefold() != 'cluster'
             ]
 
-        if group_id == 2 and LDAPGroupMember.objects.filter(
-            username=request.user.username,
-            ldap_group__name__iexact='its mssqldba',
-        ).exists():
+        if group_id == 2 and can_access_mssql_clusters(request.user):
             cluster_category = next(
                 (
                     item for item in menu.nodes
