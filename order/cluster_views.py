@@ -25,6 +25,7 @@ from project.models import Choice
 
 
 DBA_GROUP_NAME = 'its mssqldba'
+CLUSTER_ACCESS_GROUP_NAMES = (DBA_GROUP_NAME, 'MiServer Staff')
 logger = logging.getLogger(__name__)
 
 
@@ -32,13 +33,17 @@ class ClusterChangeTicketError(Exception):
     pass
 
 
-def is_mssql_dba(user):
+def can_access_mssql_clusters(user):
     if not user.is_authenticated:
         return False
     try:
         community = MCommunity()
-        community.get_group(DBA_GROUP_NAME)
-        return user.username in getattr(community, 'members', set())
+        for group_name in CLUSTER_ACCESS_GROUP_NAMES:
+            community.members = set()
+            community.get_group(group_name)
+            if user.username in community.members:
+                return True
+        return False
     except Exception:
         return False
 
@@ -310,9 +315,9 @@ class MSSQLClusterOrderView(View):
     template_name = 'order/mssql_cluster_order.html'
 
     def dispatch(self, request, *args, **kwargs):
-        if not is_mssql_dba(request.user):
+        if not can_access_mssql_clusters(request.user):
             from django.http import HttpResponseForbidden
-            return HttpResponseForbidden('MSSQL Cluster ordering is restricted to the DBA team.')
+            return HttpResponseForbidden('MSSQL Cluster ordering is restricted to authorized groups.')
         return super().dispatch(request, *args, **kwargs)
 
     def get(self, request):
@@ -372,11 +377,8 @@ class MSSQLClusterOrderView(View):
 
 class MSSQLClusterIdentifierValidationView(View):
     def get(self, request):
-        if not LDAPGroupMember.objects.filter(
-            username=request.user.username,
-            ldap_group__name__iexact=DBA_GROUP_NAME,
-        ).exists():
-            return HttpResponseForbidden('MSSQL Cluster ordering is restricted to the DBA team.')
+        if not can_access_mssql_clusters(request.user):
+            return HttpResponseForbidden('MSSQL Cluster ordering is restricted to authorized groups.')
 
         error = ''
         identifier = request.GET.get('cluster_identifier', '')
@@ -458,9 +460,9 @@ def delete_cluster_with_tickets(cluster_id, request):
 
 class MSSQLClusterManageView(View):
     def dispatch(self, request, *args, **kwargs):
-        if not is_mssql_dba(request.user):
+        if not can_access_mssql_clusters(request.user):
             from django.http import HttpResponseForbidden
-            return HttpResponseForbidden('MSSQL Cluster management is restricted to the DBA team.')
+            return HttpResponseForbidden('MSSQL Cluster management is restricted to authorized groups.')
         return super().dispatch(request, *args, **kwargs)
 
     def get(self, request, cluster_id):
@@ -619,9 +621,9 @@ class MSSQLClusterListView(View):
     template_name = 'order/mssql_cluster_list.html'
 
     def dispatch(self, request, *args, **kwargs):
-        if not is_mssql_dba(request.user):
+        if not can_access_mssql_clusters(request.user):
             from django.http import HttpResponseForbidden
-            return HttpResponseForbidden('MSSQL Cluster management is restricted to the DBA team.')
+            return HttpResponseForbidden('MSSQL Cluster management is restricted to authorized groups.')
         return super().dispatch(request, *args, **kwargs)
 
     def get(self, request):

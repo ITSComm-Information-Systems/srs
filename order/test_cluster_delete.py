@@ -112,7 +112,7 @@ class ClusterDeleteViewTests(SimpleTestCase):
         self.request = RequestFactory().post('/', {'operation': 'delete_cluster', 'cluster_id': '12'})
         self.request.user = SimpleNamespace(username='editor')
 
-    @patch('order.cluster_views.is_mssql_dba', return_value=False)
+    @patch('order.cluster_views.can_access_mssql_clusters', return_value=False)
     def test_non_dba_is_forbidden(self, authorized):
         self.assertEqual(MSSQLClusterListView.as_view()(self.request).status_code, 403)
 

@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Enable authorized DBA team members to order a two-node MSSQL cluster in SRS for SQL Enterprise workloads moving from physical hardware to VMware. An order creates one cluster TDX ticket and two standard MiServer TDX tickets, with server records and disks represented in SRS.
+Enable authorized DBA and MiServer Staff team members to order a two-node MSSQL cluster in SRS for SQL Enterprise workloads moving from physical hardware to VMware. An order creates one cluster TDX ticket and two standard MiServer TDX tickets, with server records and disks represented in SRS.
 
 ## Scope
 
-- Add an order category named **MSSQL Cluster**, visible only to the DBA team.
+- Add an order category named **MSSQL Cluster**, visible to the DBA team and MiServer Staff.
 - Collect cluster-level, server-level, and shared disk configuration.
 - Create the cluster ticket and the two associated MiServer tickets.
 - Create or update the two corresponding MiServer records, including their disks and shared data-sensitivity details.
@@ -14,7 +14,7 @@ Enable authorized DBA team members to order a two-node MSSQL cluster in SRS for 
 
 ## Access and Ownership
 
-- Only members of the DBA team may view and submit MSSQL Cluster orders.
+- Only members of `its mssqldba` or `MiServer Staff` may view and submit MSSQL Cluster orders.
 - Set the MiServer MCommunity admin group to `its mssqldba`.
 - Use `its.mssqldba@umich.edu` as the support email and `734-822-7754` as the support phone.
 - Assign the cluster TDX ticket to VCI.
@@ -144,7 +144,7 @@ The ticket outcomes and ownership above remain in scope. Detailed TDX form, payl
 
 ## Acceptance Criteria
 
-- Only DBA team members can access and submit the MSSQL Cluster category.
+- Only members of `its mssqldba` or `MiServer Staff` can access and submit the MSSQL Cluster category.
 - Valid input generates the expected cluster name and the MACC/ASB hostnames; invalid environment, type, or sequence input is rejected.
 - Database and SSAS orders show only their allowed SCSI controller choices.
 - The form supports more than four cluster disks, permits blank disk labels, excludes system disk 0, accepts nonnegative device IDs starting at `0`, rejects device ID `7`, and prevents duplicate IDs on the same controller.
